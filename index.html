@@ -3,50 +3,263 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rent tracking for landlords · Rentify</title>
+<title>Rent and tenant tracking for landlords · Rentify</title>
 <meta name="description" content="Rentify helps Philippine boarding house, dorm, apartment and commercial landlords track rooms, tenants, rent and payments.">
+<meta name="theme-color" content="#003B53">
+<meta property="og:title" content="Rent and tenant tracking for landlords · Rentify">
+<meta property="og:image" content="https://rentifyglobal.app/logo.png">
 <link rel="icon" href="logo.png">
-<style>
-  :root { --navy: #003B53; --deep: #002B40; --green: #16D957; --bg: #F5F8FA; --text: #10212B; --muted: #4A5D68; --border: #DCE5EA; }
-  * { box-sizing: border-box; }
-  body { margin: 0; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--text); background: var(--bg); }
-  header { background: var(--navy); color: #fff; }
-  .bar { max-width: 760px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; color: #fff; text-decoration: none; margin-right: auto; }
-  .brand img { width: 36px; height: 36px; border-radius: 8px; background: #fff; }
-  nav { display: flex; flex-wrap: wrap; gap: 4px 14px; }
-  nav a { color: #CFE8F2; text-decoration: none; font-size: 14px; white-space: nowrap; }
-  nav a[aria-current] { color: #fff; font-weight: 700; }
-  main { max-width: 760px; margin: 0 auto; padding: 24px 20px 48px; }
-  .card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 20px 22px; margin-bottom: 16px; }
-  h1 { font-size: 28px; line-height: 1.25; margin: 8px 0 4px; color: var(--deep); }
-  h2 { font-size: 18px; margin: 0 0 6px; color: var(--deep); }
-  .muted { color: var(--muted); font-size: 14px; }
-  a { color: var(--navy); }
-  .note { border-left: 4px solid var(--green); }
-  ol li, ul li { margin-bottom: 6px; }
-  footer { text-align: center; color: var(--muted); font-size: 13px; padding: 0 20px 32px; }
-</style>
+<link rel="apple-touch-icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>:root{--navy:#003B53;--deep:#002B40;--ink:#0B1F2A;--cyan:#0A8FA6;--sky:#55DFF4;--green:#16D957;--green-d:#12843A;--bg:#F5F8FA;--text:#142B38;--muted:#5B6B78;--line:#E2E8F0;--r:18px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;font:16px/1.65 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);background:#fff;-webkit-font-smoothing:antialiased}
+a{color:var(--cyan)}
+img{display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.86);backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid rgba(226,232,240,.8)}
+.top .wrap{display:flex;align-items:center;gap:28px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.02em;color:var(--deep);text-decoration:none;margin-right:auto}
+.brand img{width:36px;height:36px;border-radius:10px;box-shadow:0 4px 12px rgba(0,43,64,.25)}
+.links{display:flex;gap:26px}
+.links a{color:var(--text);text-decoration:none;font-weight:600;font-size:15px;opacity:.8}
+.links a:hover,.links a[aria-current]{opacity:1;color:var(--navy)}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:10px 18px;font-weight:700;font-size:15px;text-decoration:none;transition:transform .15s,box-shadow .15s,background .15s}
+.btn-dark{background:var(--navy);color:#fff}
+.btn-dark:hover{background:var(--deep);transform:translateY(-1px);box-shadow:0 8px 20px rgba(0,59,83,.25)}
+.btn-ghost{color:#fff;border:1.5px solid rgba(255,255,255,.35)}
+.btn-ghost:hover{background:rgba(255,255,255,.08)}
+.play{display:inline-flex;align-items:center;gap:12px;background:#000;color:#fff;text-decoration:none;border-radius:14px;padding:10px 20px 10px 16px;border:1px solid rgba(255,255,255,.25);transition:transform .15s,box-shadow .15s}
+.play:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,0,0,.35)}
+.play span{display:flex;flex-direction:column;line-height:1.1;font-weight:700;font-size:19px;letter-spacing:-.01em}
+.play small{font-weight:500;font-size:11px;letter-spacing:.04em;text-transform:uppercase;opacity:.85}
+/* hero */
+.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(900px 500px at 85% 10%,rgba(85,223,244,.22),transparent 60%),radial-gradient(700px 500px at 0% 100%,rgba(22,217,87,.14),transparent 60%),linear-gradient(160deg,#00314A 0%,#001A2B 100%)}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(180deg,#000,transparent 85%);-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding-top:88px;padding-bottom:96px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--sky);background:rgba(85,223,244,.1);border:1px solid rgba(85,223,244,.25);padding:6px 12px;border-radius:999px}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(22,217,87,.2)}
+.hero h1{font-size:clamp(38px,5.4vw,62px);line-height:1.05;letter-spacing:-.035em;margin:20px 0 18px;font-weight:800}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--sky),var(--green));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:19px;color:#BFD6E1;max-width:540px;margin:0 0 30px}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.kinds{display:flex;flex-wrap:wrap;gap:8px;margin-top:34px}
+.kinds span{font-size:13px;font-weight:600;color:#D6E7EF;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);padding:5px 12px;border-radius:999px}
+/* phone mock */
+.phone{justify-self:center;width:300px;border-radius:44px;padding:12px;background:linear-gradient(145deg,#1C3A4A,#06141C);box-shadow:0 40px 80px rgba(0,0,0,.45),inset 0 0 0 1.5px rgba(255,255,255,.12);transform:rotate(-3deg)}
+.screen{border-radius:34px;overflow:hidden;background:#F5F8FA;color:var(--text);font-size:12px;line-height:1.35}
+.s-head{background:var(--navy);color:#fff;padding:22px 18px 18px}
+.s-head small{opacity:.7;font-size:11px}
+.s-head b{display:block;font-size:22px;letter-spacing:-.02em;margin:2px 0 10px}
+.s-bar{height:8px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
+.s-bar i{display:block;height:100%;width:72%;background:linear-gradient(90deg,var(--sky),var(--green));border-radius:99px}
+.s-meta{display:flex;justify-content:space-between;margin-top:7px;font-size:10.5px;opacity:.8}
+.s-body{padding:12px}
+.s-title{font-weight:700;font-size:12px;margin:4px 4px 8px;color:var(--muted)}
+.row{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 11px;margin-bottom:7px}
+.av{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:11px;color:var(--navy);background:#E3F7FB;flex:none}
+.row div{flex:1;min-width:0}
+.row b{display:block;font-size:12px}
+.row small{color:var(--muted);font-size:10.5px}
+.chip{font-size:10px;font-weight:700;padding:3px 8px;border-radius:99px;white-space:nowrap}
+.paid{background:#E6F9EC;color:#12843A}.due{background:#FFF4D6;color:#926000}.late{background:#FEECEB;color:#B42318}.vac{background:#EEF2F6;color:#64748B}
+.toast{position:absolute;left:-56px;bottom:-14px;background:#fff;color:var(--text);border-radius:16px;padding:11px 14px;display:flex;gap:10px;align-items:center;box-shadow:0 18px 40px rgba(0,0,0,.3);font-size:13px;transform:rotate(2deg)}
+.toast .tick{width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center}
+.toast b{display:block}.toast small{color:var(--muted)}
+.phone-wrap{position:relative;justify-self:center}
+/* sections */
+section.band{padding:96px 0}
+.alt{background:var(--bg)}
+.kicker{color:var(--cyan);font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+h2.big{font-size:clamp(30px,3.6vw,42px);line-height:1.12;letter-spacing:-.03em;margin:10px 0 14px;color:var(--ink);font-weight:800}
+.sub{color:var(--muted);font-size:18px;max-width:620px;margin:0}
+.center{text-align:center}.center .sub{margin:0 auto}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:52px}
+.feat{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px;transition:transform .2s,box-shadow .2s,border-color .2s}
+.feat:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,43,64,.08);border-color:#CFE3EA}
+.ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--navy),var(--cyan));margin-bottom:18px;box-shadow:0 8px 18px rgba(10,143,166,.25)}
+.feat h3{margin:0 0 8px;font-size:18px;letter-spacing:-.01em;color:var(--ink)}
+.feat p{margin:0;color:var(--muted);font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:52px;counter-reset:s}
+.step{position:relative;padding-top:58px}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:0;left:0;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:var(--navy);background:#E3F7FB;border:1.5px solid #BEE9F2}
+.step h3{margin:0 0 6px;font-size:18px;color:var(--ink)}
+.step p{margin:0;color:var(--muted);font-size:15px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:52px;align-items:stretch}
+.plan{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:30px;display:flex;flex-direction:column}
+.plan h3{margin:0;font-size:20px;color:var(--ink)}
+.plan .tag{color:var(--muted);font-size:14px;margin:4px 0 18px}
+.plan ul{list-style:none;padding:0;margin:0;display:grid;gap:10px;font-size:15px}
+.plan li{display:flex;gap:10px;align-items:flex-start}
+.plan li svg{flex:none;margin-top:3px;color:var(--green-d)}
+.plan.hot{background:linear-gradient(160deg,#003B53,#001F30);color:#fff;border-color:transparent;box-shadow:0 30px 60px rgba(0,43,64,.25);position:relative}
+.plan.hot h3{color:#fff}.plan.hot .tag{color:#A9C6D3}.plan.hot li svg{color:var(--green)}
+.badge{position:absolute;top:-12px;right:22px;background:var(--green);color:#03240F;font-size:12px;font-weight:800;padding:4px 11px;border-radius:99px}
+.fine{color:var(--muted);font-size:14px;text-align:center;margin-top:24px}
+.trust{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.checks{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:14px}
+.checks li{display:flex;gap:12px;align-items:flex-start}
+.checks li span{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#E6F9EC;color:var(--green-d)}
+.help{display:grid;gap:12px}
+.help a{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;text-decoration:none;color:var(--text);font-weight:600;transition:border-color .15s,transform .15s}
+.help a:hover{border-color:var(--cyan);transform:translateX(3px)}
+.help a .hi{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#EAF4F7;color:var(--navy);flex:none}
+.help a small{display:block;color:var(--muted);font-weight:500;font-size:13px}
+.help a>svg:last-child{margin-left:auto;color:#9AB0BC}
+.cta{margin:0 24px 96px;border-radius:28px;padding:64px 32px;text-align:center;color:#fff;background:radial-gradient(600px 300px at 50% 0%,rgba(85,223,244,.25),transparent 70%),linear-gradient(160deg,#003B53,#001A2B)}
+.cta h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:-.03em;margin:0 0 10px;line-height:1.15}
+.cta p{color:#BFD6E1;margin:0 0 28px;font-size:18px}
+.cta-max{max-width:1072px;margin:0 auto}
+/* footer */
+footer{border-top:1px solid var(--line);background:#fff;padding:56px 0 32px;font-size:14px;color:var(--muted)}
+.fgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.3fr;gap:32px}
+footer h4{margin:0 0 12px;color:var(--ink);font-size:14px}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+footer a{color:var(--muted);text-decoration:none}
+footer a:hover{color:var(--navy)}
+footer .brand{font-size:18px;margin-bottom:10px}
+footer .brand img{width:30px;height:30px;border-radius:8px}
+.copy{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:13px}
+/* document pages */
+.dhero{background:linear-gradient(160deg,#00314A,#001A2B);color:#fff;padding:56px 0 64px}
+.dhero h1{font-size:clamp(32px,4.4vw,46px);letter-spacing:-.03em;margin:8px 0 6px;line-height:1.1}
+.dhero p{color:#A9C6D3;margin:0}
+.dhero .kicker{color:var(--sky)}
+.doc{display:grid;grid-template-columns:250px 1fr;gap:48px;padding:48px 24px 96px;align-items:start}
+.toc{position:sticky;top:92px;font-size:14px}
+.toc h4{margin:0 0 10px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.toc ol{list-style:none;padding:0;margin:0;border-left:2px solid var(--line)}
+.toc a{display:block;padding:5px 0 5px 14px;margin-left:-2px;border-left:2px solid transparent;color:var(--muted);text-decoration:none}
+.toc a:hover{color:var(--navy);border-color:var(--cyan)}
+.prose{max-width:720px;min-width:0}
+.prose section{padding:0 0 28px;margin-bottom:28px;border-bottom:1px solid var(--line)}
+.prose section:last-child{border:0}
+.prose h2{font-size:21px;letter-spacing:-.015em;color:var(--ink);margin:0 0 10px}
+.prose p{margin:0 0 12px;white-space:pre-line}
+.boxes{display:grid;gap:18px;padding:48px 24px 96px}
+.boxes>.box{max-width:780px}
+.box{border:1px solid var(--line);border-radius:var(--r);padding:28px;background:#fff}
+.box h2{display:flex;align-items:center;gap:12px;margin:0 0 12px;font-size:20px;color:var(--ink)}
+.box h2 .hi{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#EAF4F7;color:var(--navy)}
+.box.warn{background:#FFFBEF;border-color:#F3E2B0}
+.box.warn h2 .hi{background:#FFF0C2;color:#926000}
+.box p{margin:0 0 10px}.box ul,.box ol{margin:0 0 10px;padding-left:22px}.box li{margin-bottom:6px}
+.box .muted{color:var(--muted);font-size:14px}
+/* responsive */
+@media (max-width:900px){
+ .hero .wrap,.trust{grid-template-columns:1fr}
+ .hero .wrap{padding-top:56px;padding-bottom:72px;gap:56px}
+ .grid,.plans,.steps{grid-template-columns:1fr 1fr}
+ .fgrid{grid-template-columns:1fr 1fr}
+ .doc{grid-template-columns:1fr;gap:24px}
+ .toc{position:static}
+}
+@media (max-width:640px){
+ .links{display:none}
+ .grid,.plans,.steps{grid-template-columns:1fr}
+ section.band{padding:72px 0}
+ .phone{width:268px}
+ .toast{left:-10px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}</style>
 </head>
 <body>
-<header><div class="bar"><a class="brand" href="index.html"><img src="logo.png" alt="">Rentify</a><nav><a href="index.html" aria-current="page">Home</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms</a><a href="delete-account.html">Delete account</a></nav></div></header>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><img src="logo.png" alt="" width="36" height="36">Rentify</a>
+<nav class="links" aria-label="Main">
+<a href="index.html#features">Features</a><a href="index.html#how">How it works</a><a href="index.html#plans">Plans</a><a href="index.html#help">Help</a>
+</nav>
+<a class="btn btn-dark" href="https://play.google.com/store/apps/details?id=com.wvisitacion.rentify">Get the app</a>
+</div></header>
 <main>
-<h1>Rentify</h1>
-<p class="muted">Rent and tenant tracking for boarding houses, dorms, apartments and commercial spaces.</p>
-<div class="card">
-<p>Rentify is an Android app for landlords in the Philippines. Keep track of rooms and beds, tenants, rent, payments and receipts, send Taglish reminders by SMS or Messenger, split electricity and water from submeters, and export monthly reports to PDF or Excel.</p>
-<p><a href="https://play.google.com/store/apps/details?id=com.wvisitacion.rentify">Get Rentify on Google Play</a></p>
+<section class="hero"><div class="wrap">
+<div>
+<span class="eyebrow"><i></i>Made for Philippine landlords</span>
+<h1>Know who's paid. <em>Without the notebook.</em></h1>
+<p class="lead">Rentify keeps your rooms, tenants, rent and receipts in one app, and reminds tenants for you when rent is due.</p>
+<div class="cta-row"><a class="play " href="https://play.google.com/store/apps/details?id=com.wvisitacion.rentify"><svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true"><path fill="#00D7FE" d="M1 1.2 12.3 12 1 22.8c-.4-.3-.6-.8-.6-1.4V2.6c0-.6.2-1.1.6-1.4z"/><path fill="#FFCE00" d="m16.1 15.8-3.8-3.8 3.8-3.8 4.3 2.4c1.2.7 1.2 2.1 0 2.8z"/><path fill="#FF3A44" d="M16.1 15.8 12.3 12 1 22.8c.4.4 1.1.5 1.8.1z"/><path fill="#00F076" d="M16.1 8.2 2.8 1.1C2.1.7 1.4.8 1 1.2L12.3 12z"/></svg><span><small>Get it on</small>Google Play</span></a><a class="btn btn-ghost" href="#features">See what it does <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+<div class="kinds"><span>Boarding houses</span><span>Dorms</span><span>Bedspaces</span><span>Apartments</span><span>Commercial spaces</span></div>
 </div>
-<div class="card">
-<h2>Policies and help</h2>
-<ul>
-<li><a href="privacy.html">Privacy Policy</a></li>
-<li><a href="terms.html">Terms and Conditions</a></li>
-<li><a href="delete-account.html">Delete your Rentify account</a></li>
-<li>Support: <a href="mailto:rentify.support@gmail.com">rentify.support@gmail.com</a></li>
+<div class="phone-wrap" aria-hidden="true">
+<div class="phone"><div class="screen">
+<div class="s-head"><small>Collected this month</small><b>₱86,500</b><div class="s-bar"><i></i></div><div class="s-meta"><span>18 of 25 paid</span><span>₱33,000 left</span></div></div>
+<div class="s-body">
+<div class="s-title">Room 2A · Bedspace</div>
+<div class="row"><span class="av">JC</span><div><b>Juan C.</b><small>Bed 1 · ₱3,500</small></div><span class="chip paid">Paid</span></div>
+<div class="row"><span class="av">MR</span><div><b>Maria R.</b><small>Bed 2 · ₱3,500</small></div><span class="chip due">Due in 3 days</span></div>
+<div class="row"><span class="av">AL</span><div><b>Ana L.</b><small>Bed 3 · ₱3,500</small></div><span class="chip late">5 days late</span></div>
+<div class="row"><span class="av">–</span><div><b>Bed 4</b><small>Ready for a tenant</small></div><span class="chip vac">Vacant</span></div>
+</div>
+</div></div>
+<div class="toast"><span class="tick"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg></span><div><b>₱3,500 received</b><small>GCash · receipt sent</small></div></div>
+</div>
+</div></section>
+
+<section class="band" id="features"><div class="wrap">
+<div class="center"><span class="kicker">Features</span><h2 class="big">Everything rent day needs</h2><p class="sub">From a 10-bed bedspace to a building full of units, Rentify does the math and the follow-ups.</p></div>
+<div class="grid">
+<div class="feat"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></svg></div><h3>Rooms, beds and units</h3><p>Set up your boarding house, dorm or building in minutes. See every room and bed: vacant, paid, due soon or overdue.</p></div>
+<div class="feat"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20V4h5.5a4.5 4.5 0 0 1 0 9H7"/><path d="M4 8h16M4 11h16"/></svg></div><h3>Payments that add up</h3><p>Record cash, GCash, Maya or bank payments with proof photos. Rentify works out rent, charges and balances for you.</p></div>
+<div class="feat"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></div><h3>One-tap receipts</h3><p>Share a clean receipt your tenant can keep, right after they pay.</p></div>
+<div class="feat"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg></div><h3>Friendly Taglish reminders</h3><p>Send reminders by SMS or Messenger from your own phone, with your GCash or bank QR attached.</p></div>
+<div class="feat"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Fair kuryente and tubig</h3><p>Enter submeter readings and bill each room at the real rate from your Meralco or water bill.</p></div>
+<div class="feat"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4"/><path d="M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></svg></div><h3>Monthly reports</h3><p>Paid, unpaid and overdue at a glance. Export to PDF or Excel for your records or your accountant.</p></div>
+</div>
+</div></section>
+
+<section class="band alt" id="how"><div class="wrap">
+<span class="kicker">How it works</span><h2 class="big">Up and running in an afternoon</h2>
+<div class="steps">
+<div class="step"><h3>Add your property</h3><p>Rooms, beds or units, with their monthly, weekly or daily rates.</p></div>
+<div class="step"><h3>Add your tenants</h3><p>Move-in date, deposit and advance. Rentify follows RA 9653 limits and makes each month's bills.</p></div>
+<div class="step"><h3>Collect and remind</h3><p>Record payments as they come in, share receipts, and remind whoever is late in one tap.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="plans"><div class="wrap">
+<div class="center"><span class="kicker">Plans</span><h2 class="big">Start free. Upgrade when you grow.</h2><p class="sub">The Free plan covers a small boarding house for good. No credit card needed.</p></div>
+<div class="plans">
+<div class="plan"><h3>Free</h3><p class="tag">For small bedspaces and starters</p><ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg><span>1 property, up to 10 rooms</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg><span>Tenants, payments and receipts</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg><span>Reminders, leases and deposits</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg><span>Electricity and water submeters</span></li></ul></div>
+<div class="plan hot"><span class="badge">Recommended</span><h3>Advanced</h3><p class="tag">For growing landlords</p><ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg><span>More properties and rooms</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg><span>Weekly and daily stays</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg><span>Fixed charges and tenant files</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg><span>Bulk reminders</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg><span>PDF and Excel reports</span></li></ul></div>
+<div class="plan"><h3>Pro</h3><p class="tag">For commercial and high-rent units</p><ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg><span>Everything in Advanced</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg><span>Business tenants with TIN and CUSA</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg><span>12% VAT and 5% withholding (2307)</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg><span>Automatic yearly increases</span></li></ul></div>
+</div>
+<p class="fine">Paid plans are Google Play subscriptions that renew until you cancel. Prices are shown in the app before you pay.</p>
+</div></section>
+
+<section class="band alt" id="help"><div class="wrap trust">
+<div>
+<span class="kicker">Your data</span><h2 class="big">Private to you, and yours to take</h2>
+<ul class="checks">
+<li><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg></span><div>Your records are private to your account and sent over encrypted connections.</div></li>
+<li><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg></span><div>Export everything to PDF or Excel anytime.</div></li>
+<li><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg></span><div>Delete your account and data from inside the app, whenever you want.</div></li>
 </ul>
 </div>
+<div class="help">
+<a href="mailto:rentify.support@gmail.com"><span class="hi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span>Email support<small>rentify.support@gmail.com</small></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a href="privacy.html"><span class="hi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><span>Privacy Policy<small>What we collect and why</small></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a href="terms.html"><span class="hi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></span><span>Terms and Conditions<small>The rules for using Rentify</small></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div>
+</div></section>
+
+<div class="cta"><div class="cta-max">
+<h2>Ready for an easier rent day?</h2>
+<p>Free on Google Play. Set up your first property today.</p>
+<a class="play " href="https://play.google.com/store/apps/details?id=com.wvisitacion.rentify"><svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true"><path fill="#00D7FE" d="M1 1.2 12.3 12 1 22.8c-.4-.3-.6-.8-.6-1.4V2.6c0-.6.2-1.1.6-1.4z"/><path fill="#FFCE00" d="m16.1 15.8-3.8-3.8 3.8-3.8 4.3 2.4c1.2.7 1.2 2.1 0 2.8z"/><path fill="#FF3A44" d="M16.1 15.8 12.3 12 1 22.8c.4.4 1.1.5 1.8.1z"/><path fill="#00F076" d="M16.1 8.2 2.8 1.1C2.1.7 1.4.8 1 1.2L12.3 12z"/></svg><span><small>Get it on</small>Google Play</span></a>
+</div></div>
 </main>
-<footer>Rentify · Questions: <a href="mailto:rentify.support@gmail.com">rentify.support@gmail.com</a></footer>
+<footer><div class="wrap">
+<div class="fgrid">
+<div><a class="brand" href="index.html"><img src="logo.png" alt="" width="30" height="30">Rentify</a><p style="margin:0;max-width:280px">Rent and tenant tracking for landlords in the Philippines.</p></div>
+<div><h4>Product</h4><ul><li><a href="index.html#features">Features</a></li><li><a href="index.html#plans">Plans</a></li><li><a href="https://play.google.com/store/apps/details?id=com.wvisitacion.rentify">Google Play</a></li></ul></div>
+<div><h4>Legal</h4><ul><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms</a></li><li><a href="delete-account.html">Delete account</a></li></ul></div>
+<div><h4>Support</h4><ul><li><a href="mailto:rentify.support@gmail.com">rentify.support@gmail.com</a></li></ul></div>
+</div>
+<div class="copy"><span>© 2026 Rentify</span><span>Made for Philippine landlords</span></div>
+</div></footer>
 </body>
 </html>
