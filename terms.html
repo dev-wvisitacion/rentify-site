@@ -5,50 +5,206 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Terms and Conditions · Rentify</title>
 <meta name="description" content="Rentify helps Philippine boarding house, dorm, apartment and commercial landlords track rooms, tenants, rent and payments.">
+<meta name="theme-color" content="#003B53">
+<meta property="og:title" content="Terms and Conditions · Rentify">
+<meta property="og:image" content="https://rentifyglobal.app/logo.png">
 <link rel="icon" href="logo.png">
-<style>
-  :root { --navy: #003B53; --deep: #002B40; --green: #16D957; --bg: #F5F8FA; --text: #10212B; --muted: #4A5D68; --border: #DCE5EA; }
-  * { box-sizing: border-box; }
-  body { margin: 0; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--text); background: var(--bg); }
-  header { background: var(--navy); color: #fff; }
-  .bar { max-width: 760px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; color: #fff; text-decoration: none; margin-right: auto; }
-  .brand img { width: 36px; height: 36px; border-radius: 8px; background: #fff; }
-  nav { display: flex; flex-wrap: wrap; gap: 4px 14px; }
-  nav a { color: #CFE8F2; text-decoration: none; font-size: 14px; white-space: nowrap; }
-  nav a[aria-current] { color: #fff; font-weight: 700; }
-  main { max-width: 760px; margin: 0 auto; padding: 24px 20px 48px; }
-  .card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 20px 22px; margin-bottom: 16px; }
-  h1 { font-size: 28px; line-height: 1.25; margin: 8px 0 4px; color: var(--deep); }
-  h2 { font-size: 18px; margin: 0 0 6px; color: var(--deep); }
-  .muted { color: var(--muted); font-size: 14px; }
-  a { color: var(--navy); }
-  .note { border-left: 4px solid var(--green); }
-  ol li, ul li { margin-bottom: 6px; }
-  footer { text-align: center; color: var(--muted); font-size: 13px; padding: 0 20px 32px; }
-</style>
+<link rel="apple-touch-icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>:root{--navy:#003B53;--deep:#002B40;--ink:#0B1F2A;--cyan:#0A8FA6;--sky:#55DFF4;--green:#16D957;--green-d:#12843A;--bg:#F5F8FA;--text:#142B38;--muted:#5B6B78;--line:#E2E8F0;--r:18px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;font:16px/1.65 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);background:#fff;-webkit-font-smoothing:antialiased}
+a{color:var(--cyan)}
+img{display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.86);backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid rgba(226,232,240,.8)}
+.top .wrap{display:flex;align-items:center;gap:28px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.02em;color:var(--deep);text-decoration:none;margin-right:auto}
+.brand img{width:36px;height:36px;border-radius:10px;box-shadow:0 4px 12px rgba(0,43,64,.25)}
+.links{display:flex;gap:26px}
+.links a{color:var(--text);text-decoration:none;font-weight:600;font-size:15px;opacity:.8}
+.links a:hover,.links a[aria-current]{opacity:1;color:var(--navy)}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:10px 18px;font-weight:700;font-size:15px;text-decoration:none;transition:transform .15s,box-shadow .15s,background .15s}
+.btn-dark{background:var(--navy);color:#fff}
+.btn-dark:hover{background:var(--deep);transform:translateY(-1px);box-shadow:0 8px 20px rgba(0,59,83,.25)}
+.btn-ghost{color:#fff;border:1.5px solid rgba(255,255,255,.35)}
+.btn-ghost:hover{background:rgba(255,255,255,.08)}
+.play{display:inline-flex;align-items:center;gap:12px;background:#000;color:#fff;text-decoration:none;border-radius:14px;padding:10px 20px 10px 16px;border:1px solid rgba(255,255,255,.25);transition:transform .15s,box-shadow .15s}
+.play:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,0,0,.35)}
+.play span{display:flex;flex-direction:column;line-height:1.1;font-weight:700;font-size:19px;letter-spacing:-.01em}
+.play small{font-weight:500;font-size:11px;letter-spacing:.04em;text-transform:uppercase;opacity:.85}
+/* hero */
+.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(900px 500px at 85% 10%,rgba(85,223,244,.22),transparent 60%),radial-gradient(700px 500px at 0% 100%,rgba(22,217,87,.14),transparent 60%),linear-gradient(160deg,#00314A 0%,#001A2B 100%)}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(180deg,#000,transparent 85%);-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding-top:88px;padding-bottom:96px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--sky);background:rgba(85,223,244,.1);border:1px solid rgba(85,223,244,.25);padding:6px 12px;border-radius:999px}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(22,217,87,.2)}
+.hero h1{font-size:clamp(38px,5.4vw,62px);line-height:1.05;letter-spacing:-.035em;margin:20px 0 18px;font-weight:800}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--sky),var(--green));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:19px;color:#BFD6E1;max-width:540px;margin:0 0 30px}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.kinds{display:flex;flex-wrap:wrap;gap:8px;margin-top:34px}
+.kinds span{font-size:13px;font-weight:600;color:#D6E7EF;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);padding:5px 12px;border-radius:999px}
+/* phone mock */
+.phone{justify-self:center;width:300px;border-radius:44px;padding:12px;background:linear-gradient(145deg,#1C3A4A,#06141C);box-shadow:0 40px 80px rgba(0,0,0,.45),inset 0 0 0 1.5px rgba(255,255,255,.12);transform:rotate(-3deg)}
+.screen{border-radius:34px;overflow:hidden;background:#F5F8FA;color:var(--text);font-size:12px;line-height:1.35}
+.s-head{background:var(--navy);color:#fff;padding:22px 18px 18px}
+.s-head small{opacity:.7;font-size:11px}
+.s-head b{display:block;font-size:22px;letter-spacing:-.02em;margin:2px 0 10px}
+.s-bar{height:8px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
+.s-bar i{display:block;height:100%;width:72%;background:linear-gradient(90deg,var(--sky),var(--green));border-radius:99px}
+.s-meta{display:flex;justify-content:space-between;margin-top:7px;font-size:10.5px;opacity:.8}
+.s-body{padding:12px}
+.s-title{font-weight:700;font-size:12px;margin:4px 4px 8px;color:var(--muted)}
+.row{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 11px;margin-bottom:7px}
+.av{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:11px;color:var(--navy);background:#E3F7FB;flex:none}
+.row div{flex:1;min-width:0}
+.row b{display:block;font-size:12px}
+.row small{color:var(--muted);font-size:10.5px}
+.chip{font-size:10px;font-weight:700;padding:3px 8px;border-radius:99px;white-space:nowrap}
+.paid{background:#E6F9EC;color:#12843A}.due{background:#FFF4D6;color:#926000}.late{background:#FEECEB;color:#B42318}.vac{background:#EEF2F6;color:#64748B}
+.toast{position:absolute;left:-56px;bottom:-14px;background:#fff;color:var(--text);border-radius:16px;padding:11px 14px;display:flex;gap:10px;align-items:center;box-shadow:0 18px 40px rgba(0,0,0,.3);font-size:13px;transform:rotate(2deg)}
+.toast .tick{width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center}
+.toast b{display:block}.toast small{color:var(--muted)}
+.phone-wrap{position:relative;justify-self:center}
+/* sections */
+section.band{padding:96px 0}
+.alt{background:var(--bg)}
+.kicker{color:var(--cyan);font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+h2.big{font-size:clamp(30px,3.6vw,42px);line-height:1.12;letter-spacing:-.03em;margin:10px 0 14px;color:var(--ink);font-weight:800}
+.sub{color:var(--muted);font-size:18px;max-width:620px;margin:0}
+.center{text-align:center}.center .sub{margin:0 auto}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:52px}
+.feat{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px;transition:transform .2s,box-shadow .2s,border-color .2s}
+.feat:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,43,64,.08);border-color:#CFE3EA}
+.ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--navy),var(--cyan));margin-bottom:18px;box-shadow:0 8px 18px rgba(10,143,166,.25)}
+.feat h3{margin:0 0 8px;font-size:18px;letter-spacing:-.01em;color:var(--ink)}
+.feat p{margin:0;color:var(--muted);font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:52px;counter-reset:s}
+.step{position:relative;padding-top:58px}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:0;left:0;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:var(--navy);background:#E3F7FB;border:1.5px solid #BEE9F2}
+.step h3{margin:0 0 6px;font-size:18px;color:var(--ink)}
+.step p{margin:0;color:var(--muted);font-size:15px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:52px;align-items:stretch}
+.plan{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:30px;display:flex;flex-direction:column}
+.plan h3{margin:0;font-size:20px;color:var(--ink)}
+.plan .tag{color:var(--muted);font-size:14px;margin:4px 0 18px}
+.plan ul{list-style:none;padding:0;margin:0;display:grid;gap:10px;font-size:15px}
+.plan li{display:flex;gap:10px;align-items:flex-start}
+.plan li svg{flex:none;margin-top:3px;color:var(--green-d)}
+.plan.hot{background:linear-gradient(160deg,#003B53,#001F30);color:#fff;border-color:transparent;box-shadow:0 30px 60px rgba(0,43,64,.25);position:relative}
+.plan.hot h3{color:#fff}.plan.hot .tag{color:#A9C6D3}.plan.hot li svg{color:var(--green)}
+.badge{position:absolute;top:-12px;right:22px;background:var(--green);color:#03240F;font-size:12px;font-weight:800;padding:4px 11px;border-radius:99px}
+.fine{color:var(--muted);font-size:14px;text-align:center;margin-top:24px}
+.trust{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.checks{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:14px}
+.checks li{display:flex;gap:12px;align-items:flex-start}
+.checks li span{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#E6F9EC;color:var(--green-d)}
+.help{display:grid;gap:12px}
+.help a{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;text-decoration:none;color:var(--text);font-weight:600;transition:border-color .15s,transform .15s}
+.help a:hover{border-color:var(--cyan);transform:translateX(3px)}
+.help a .hi{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#EAF4F7;color:var(--navy);flex:none}
+.help a small{display:block;color:var(--muted);font-weight:500;font-size:13px}
+.help a>svg:last-child{margin-left:auto;color:#9AB0BC}
+.cta{margin:0 24px 96px;border-radius:28px;padding:64px 32px;text-align:center;color:#fff;background:radial-gradient(600px 300px at 50% 0%,rgba(85,223,244,.25),transparent 70%),linear-gradient(160deg,#003B53,#001A2B)}
+.cta h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:-.03em;margin:0 0 10px;line-height:1.15}
+.cta p{color:#BFD6E1;margin:0 0 28px;font-size:18px}
+.cta-max{max-width:1072px;margin:0 auto}
+/* footer */
+footer{border-top:1px solid var(--line);background:#fff;padding:56px 0 32px;font-size:14px;color:var(--muted)}
+.fgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.3fr;gap:32px}
+footer h4{margin:0 0 12px;color:var(--ink);font-size:14px}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+footer a{color:var(--muted);text-decoration:none}
+footer a:hover{color:var(--navy)}
+footer .brand{font-size:18px;margin-bottom:10px}
+footer .brand img{width:30px;height:30px;border-radius:8px}
+.copy{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:13px}
+/* document pages */
+.dhero{background:linear-gradient(160deg,#00314A,#001A2B);color:#fff;padding:56px 0 64px}
+.dhero h1{font-size:clamp(32px,4.4vw,46px);letter-spacing:-.03em;margin:8px 0 6px;line-height:1.1}
+.dhero p{color:#A9C6D3;margin:0}
+.dhero .kicker{color:var(--sky)}
+.doc{display:grid;grid-template-columns:250px 1fr;gap:48px;padding:48px 24px 96px;align-items:start}
+.toc{position:sticky;top:92px;font-size:14px}
+.toc h4{margin:0 0 10px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.toc ol{list-style:none;padding:0;margin:0;border-left:2px solid var(--line)}
+.toc a{display:block;padding:5px 0 5px 14px;margin-left:-2px;border-left:2px solid transparent;color:var(--muted);text-decoration:none}
+.toc a:hover{color:var(--navy);border-color:var(--cyan)}
+.prose{max-width:720px;min-width:0}
+.prose section{padding:0 0 28px;margin-bottom:28px;border-bottom:1px solid var(--line)}
+.prose section:last-child{border:0}
+.prose h2{font-size:21px;letter-spacing:-.015em;color:var(--ink);margin:0 0 10px}
+.prose p{margin:0 0 12px;white-space:pre-line}
+.boxes{display:grid;gap:18px;padding:48px 24px 96px}
+.boxes>.box{max-width:780px}
+.box{border:1px solid var(--line);border-radius:var(--r);padding:28px;background:#fff}
+.box h2{display:flex;align-items:center;gap:12px;margin:0 0 12px;font-size:20px;color:var(--ink)}
+.box h2 .hi{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#EAF4F7;color:var(--navy)}
+.box.warn{background:#FFFBEF;border-color:#F3E2B0}
+.box.warn h2 .hi{background:#FFF0C2;color:#926000}
+.box p{margin:0 0 10px}.box ul,.box ol{margin:0 0 10px;padding-left:22px}.box li{margin-bottom:6px}
+.box .muted{color:var(--muted);font-size:14px}
+/* responsive */
+@media (max-width:900px){
+ .hero .wrap,.trust{grid-template-columns:1fr}
+ .hero .wrap{padding-top:56px;padding-bottom:72px;gap:56px}
+ .grid,.plans,.steps{grid-template-columns:1fr 1fr}
+ .fgrid{grid-template-columns:1fr 1fr}
+ .doc{grid-template-columns:1fr;gap:24px}
+ .toc{position:static}
+}
+@media (max-width:640px){
+ .links{display:none}
+ .grid,.plans,.steps{grid-template-columns:1fr}
+ section.band{padding:72px 0}
+ .phone{width:268px}
+ .toast{left:-10px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}</style>
 </head>
 <body>
-<header><div class="bar"><a class="brand" href="index.html"><img src="logo.png" alt="">Rentify</a><nav><a href="index.html">Home</a><a href="privacy.html">Privacy Policy</a><a href="terms.html" aria-current="page">Terms</a><a href="delete-account.html">Delete account</a></nav></div></header>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><img src="logo.png" alt="" width="36" height="36">Rentify</a>
+<nav class="links" aria-label="Main">
+<a href="index.html#features">Features</a><a href="index.html#how">How it works</a><a href="index.html#plans">Plans</a><a href="index.html#help" aria-current="page">Help</a>
+</nav>
+<a class="btn btn-dark" href="https://play.google.com/store/apps/details?id=com.wvisitacion.rentify">Get the app</a>
+</div></header>
 <main>
-<h1>Terms and Conditions</h1>
-<p class="muted">Rentify · Last updated December 18, 2026</p>
-<div class="card"><ol><li><a href="#about-rentify">About Rentify</a></li><li><a href="#your-account">Your account</a></li><li><a href="#your-data-and-your-tenants-data">Your data and your tenants’ data</a></li><li><a href="#receipts-reports-and-charges">Receipts, reports and charges</a></li><li><a href="#legal-information-in-the-app">Legal information in the app</a></li><li><a href="#fair-use">Fair use</a></li><li><a href="#messages-you-send">Messages you send</a></li><li><a href="#plans-and-fees">Plans and fees</a></li><li><a href="#availability-and-changes">Availability and changes</a></li><li><a href="#limits-of-responsibility">Limits of responsibility</a></li><li><a href="#ending-your-account">Ending your account</a></li><li><a href="#changes-to-these-terms">Changes to these Terms</a></li><li><a href="#governing-law">Governing law</a></li><li><a href="#contact">Contact</a></li></ol></div>
-<section class="card" id="about-rentify"><h2>1. About Rentify</h2><p>Rentify is an app that helps owners of boarding houses, apartments and commercial spaces keep track of rooms, units, tenants, charges, payments, meter readings and reminders. By creating an account or using the app, you agree to these Terms and to the Privacy Policy. If you don’t agree, please don’t use Rentify.</p></section>
-<section class="card" id="your-account"><h2>2. Your account</h2><p>You sign in with your Google or Apple account, or with your email and password (accounts made earlier with a mobile number can still use it). Keep your phone, your Google or Apple account, codes and password safe: anything done in your account is treated as done by you. Give true details when you sign up, and tell us if you think someone else has used your account. You must be at least 18 years old, or the age of majority where you live, to use Rentify.</p></section>
-<section class="card" id="your-data-and-your-tenants-data"><h2>3. Your data and your tenants’ data</h2><p>What you enter (properties, tenants, payments, photos and files) stays yours. You are responsible for it being accurate and for having the right to record it. When you enter your tenants’ personal information, you act as its personal information controller under the Data Privacy Act: tell your tenants what you record and why, collect only what you need, and keep it up to date. Rentify stores and processes it for you only to run the app.</p></section>
-<section class="card" id="receipts-reports-and-charges"><h2>4. Receipts, reports and charges</h2><p>Receipts made in Rentify are payment acknowledgements. They are not BIR official receipts or invoices, and they don’t replace the books, receipts or tax filings the law requires of you. Amounts the app works out (rent, prorated stays, fixed charges, VAT, tax withheld, meter charges and their splits) follow the settings you choose. Check them before you share or rely on them.</p></section>
-<section class="card" id="legal-information-in-the-app"><h2>5. Legal information in the app</h2><p>The Rights &amp; house rules page and the notes about rent control, deposits, VAT, withholding tax and submeter rates are general information in plain language. They are not legal or tax advice and may not cover your situation or later changes in the law. Ask a lawyer, the BIR, the DHSUD, the ERC or your local government when it matters.</p></section>
-<section class="card" id="fair-use"><h2>6. Fair use</h2><p>Don’t use Rentify to break the law, harass tenants, send spam, overcharge for utilities, or record information you have no right to keep. Don’t try to get into other people’s accounts or data, or disrupt the service. We may suspend accounts that do.</p></section>
-<section class="card" id="messages-you-send"><h2>7. Messages you send</h2><p>Reminders and receipts are sent from your own phone (SMS, Messenger or other apps you choose). You are responsible for what you send and to whom, and for any charges from your mobile network.</p></section>
-<section class="card" id="plans-and-fees"><h2>8. Plans and fees</h2><p>Rentify has a free plan and paid plans. Paid plans are subscriptions billed by Google Play: the price and what the plan includes are shown before you pay, and the plan renews automatically until you cancel it in Google Play. When you cancel, you keep the plan until the end of the period you paid for. Refunds follow Google Play’s refund policies. Ending a plan never deletes what you entered. If a feature you use becomes paid, we will tell you ahead of time.</p></section>
-<section class="card" id="availability-and-changes"><h2>9. Availability and changes</h2><p>We work to keep Rentify running and your data safe, but the app is provided “as is” and may sometimes be unavailable or have errors. We may improve, change or stop features. Keep your own copies of important records (Reports can be exported to PDF and Excel).</p></section>
-<section class="card" id="limits-of-responsibility"><h2>10. Limits of responsibility</h2><p>To the extent the law allows, Rentify and its operator are not liable for indirect losses, lost income, or disputes between you and your tenants, and our total liability is limited to what you paid us in the 12 months before the claim. Nothing here limits rights you have under Philippine consumer law that can’t be waived.</p></section>
-<section class="card" id="ending-your-account"><h2>11. Ending your account</h2><p>You may stop using Rentify at any time. To delete your account and your data, open More › Delete my account in the app, or email <a href="mailto:rentify.support@gmail.com">rentify.support@gmail.com</a>. Cancel any Google Play subscription first, because deleting the account doesn’t stop Google’s billing. We may close accounts that break these Terms. Some records may be kept as long as the law requires.</p></section>
-<section class="card" id="changes-to-these-terms"><h2>12. Changes to these Terms</h2><p>When these Terms or the Privacy Policy change in an important way, the app will show the new version and ask you to accept it before you continue.</p></section>
-<section class="card" id="governing-law"><h2>13. Governing law</h2><p>These Terms are governed by the laws of the Republic of the Philippines. Disputes go to the proper courts of the Philippines, without stopping either side from first trying to settle amicably.</p></section>
-<section class="card" id="contact"><h2>14. Contact</h2><p>For questions about these Terms, email <a href="mailto:rentify.support@gmail.com">rentify.support@gmail.com</a>.</p></section>
+<div class="dhero"><div class="wrap"><span class="kicker">Legal</span><h1>Terms and Conditions</h1><p>Last updated December 18, 2026</p></div></div>
+<div class="wrap doc">
+<aside class="toc"><h4>On this page</h4><ol><li><a href="#about-rentify">About Rentify</a></li><li><a href="#your-account">Your account</a></li><li><a href="#your-data-and-your-tenants-data">Your data and your tenants’ data</a></li><li><a href="#receipts-reports-and-charges">Receipts, reports and charges</a></li><li><a href="#legal-information-in-the-app">Legal information in the app</a></li><li><a href="#fair-use">Fair use</a></li><li><a href="#messages-you-send">Messages you send</a></li><li><a href="#plans-and-fees">Plans and fees</a></li><li><a href="#availability-and-changes">Availability and changes</a></li><li><a href="#limits-of-responsibility">Limits of responsibility</a></li><li><a href="#ending-your-account">Ending your account</a></li><li><a href="#changes-to-these-terms">Changes to these Terms</a></li><li><a href="#governing-law">Governing law</a></li><li><a href="#contact">Contact</a></li></ol></aside>
+<article class="prose">
+<section id="about-rentify"><h2>1. About Rentify</h2><p>Rentify is an app that helps owners of boarding houses, apartments and commercial spaces keep track of rooms, units, tenants, charges, payments, meter readings and reminders. By creating an account or using the app, you agree to these Terms and to the Privacy Policy. If you don’t agree, please don’t use Rentify.</p></section>
+<section id="your-account"><h2>2. Your account</h2><p>You sign in with your Google or Apple account, or with your email and password (accounts made earlier with a mobile number can still use it). Keep your phone, your Google or Apple account, codes and password safe: anything done in your account is treated as done by you. Give true details when you sign up, and tell us if you think someone else has used your account. You must be at least 18 years old, or the age of majority where you live, to use Rentify.</p></section>
+<section id="your-data-and-your-tenants-data"><h2>3. Your data and your tenants’ data</h2><p>What you enter (properties, tenants, payments, photos and files) stays yours. You are responsible for it being accurate and for having the right to record it. When you enter your tenants’ personal information, you act as its personal information controller under the Data Privacy Act: tell your tenants what you record and why, collect only what you need, and keep it up to date. Rentify stores and processes it for you only to run the app.</p></section>
+<section id="receipts-reports-and-charges"><h2>4. Receipts, reports and charges</h2><p>Receipts made in Rentify are payment acknowledgements. They are not BIR official receipts or invoices, and they don’t replace the books, receipts or tax filings the law requires of you. Amounts the app works out (rent, prorated stays, fixed charges, VAT, tax withheld, meter charges and their splits) follow the settings you choose. Check them before you share or rely on them.</p></section>
+<section id="legal-information-in-the-app"><h2>5. Legal information in the app</h2><p>The Rights &amp; house rules page and the notes about rent control, deposits, VAT, withholding tax and submeter rates are general information in plain language. They are not legal or tax advice and may not cover your situation or later changes in the law. Ask a lawyer, the BIR, the DHSUD, the ERC or your local government when it matters.</p></section>
+<section id="fair-use"><h2>6. Fair use</h2><p>Don’t use Rentify to break the law, harass tenants, send spam, overcharge for utilities, or record information you have no right to keep. Don’t try to get into other people’s accounts or data, or disrupt the service. We may suspend accounts that do.</p></section>
+<section id="messages-you-send"><h2>7. Messages you send</h2><p>Reminders and receipts are sent from your own phone (SMS, Messenger or other apps you choose). You are responsible for what you send and to whom, and for any charges from your mobile network.</p></section>
+<section id="plans-and-fees"><h2>8. Plans and fees</h2><p>Rentify has a free plan and paid plans. Paid plans are subscriptions billed by Google Play: the price and what the plan includes are shown before you pay, and the plan renews automatically until you cancel it in Google Play. When you cancel, you keep the plan until the end of the period you paid for. Refunds follow Google Play’s refund policies. Ending a plan never deletes what you entered. If a feature you use becomes paid, we will tell you ahead of time.</p></section>
+<section id="availability-and-changes"><h2>9. Availability and changes</h2><p>We work to keep Rentify running and your data safe, but the app is provided “as is” and may sometimes be unavailable or have errors. We may improve, change or stop features. Keep your own copies of important records (Reports can be exported to PDF and Excel).</p></section>
+<section id="limits-of-responsibility"><h2>10. Limits of responsibility</h2><p>To the extent the law allows, Rentify and its operator are not liable for indirect losses, lost income, or disputes between you and your tenants, and our total liability is limited to what you paid us in the 12 months before the claim. Nothing here limits rights you have under Philippine consumer law that can’t be waived.</p></section>
+<section id="ending-your-account"><h2>11. Ending your account</h2><p>You may stop using Rentify at any time. To delete your account and your data, open More › Delete my account in the app, or email <a href="mailto:rentify.support@gmail.com">rentify.support@gmail.com</a>. Cancel any Google Play subscription first, because deleting the account doesn’t stop Google’s billing. We may close accounts that break these Terms. Some records may be kept as long as the law requires.</p></section>
+<section id="changes-to-these-terms"><h2>12. Changes to these Terms</h2><p>When these Terms or the Privacy Policy change in an important way, the app will show the new version and ask you to accept it before you continue.</p></section>
+<section id="governing-law"><h2>13. Governing law</h2><p>These Terms are governed by the laws of the Republic of the Philippines. Disputes go to the proper courts of the Philippines, without stopping either side from first trying to settle amicably.</p></section>
+<section id="contact"><h2>14. Contact</h2><p>For questions about these Terms, email <a href="mailto:rentify.support@gmail.com">rentify.support@gmail.com</a>.</p></section>
+</article>
+</div>
 </main>
-<footer>Rentify · Questions: <a href="mailto:rentify.support@gmail.com">rentify.support@gmail.com</a></footer>
+<footer><div class="wrap">
+<div class="fgrid">
+<div><a class="brand" href="index.html"><img src="logo.png" alt="" width="30" height="30">Rentify</a><p style="margin:0;max-width:280px">Rent and tenant tracking for landlords in the Philippines.</p></div>
+<div><h4>Product</h4><ul><li><a href="index.html#features">Features</a></li><li><a href="index.html#plans">Plans</a></li><li><a href="https://play.google.com/store/apps/details?id=com.wvisitacion.rentify">Google Play</a></li></ul></div>
+<div><h4>Legal</h4><ul><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms</a></li><li><a href="delete-account.html">Delete account</a></li></ul></div>
+<div><h4>Support</h4><ul><li><a href="mailto:rentify.support@gmail.com">rentify.support@gmail.com</a></li></ul></div>
+</div>
+<div class="copy"><span>© 2026 Rentify</span><span>Made for Philippine landlords</span></div>
+</div></footer>
 </body>
 </html>
