@@ -98,3 +98,7 @@ dialog .actions{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
   main{padding:18px 14px 40px}
   .grid2{grid-template-columns:1fr}
 }
+
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+.tabs button{padding:6px 12px;font-size:13px}
+.small-btn{padding:4px 10px;font-size:12px}

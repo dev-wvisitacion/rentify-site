@@ -31,7 +31,7 @@
         else el.setAttribute(k, v === true ? '' : String(v));
       }
     }
-    for (const kid of kids.flat()) {
+    for (const kid of kids.flat(Infinity)) {
       if (kid == null || kid === false) continue;
       el.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
     }
@@ -417,6 +417,7 @@
     const o = d.owner;
     planLabels = Object.assign({}, planLabels, (await settingsMeta()).plan_labels);
     const u = d.usage;
+    const records = h('div', { class: 'card' });
     const activePlay = d.subscriptions.find((x) => x.current && !x.test_purchase &&
       ['SUBSCRIPTION_STATE_ACTIVE', 'SUBSCRIPTION_STATE_IN_GRACE_PERIOD', 'SUBSCRIPTION_STATE_ON_HOLD', 'SUBSCRIPTION_STATE_PAUSED'].includes(x.state));
 
@@ -453,8 +454,7 @@
           h('dt', null, 'Last opened the app'), h('dd', null, d.timeline.last_seen ? dateTime(d.timeline.last_seen) : 'not yet recorded (needs the app update)'),
           h('dt', null, 'Last sign-in'), h('dd', null, dateTime(d.timeline.last_sign_in)))),
       h('div', { class: 'card' }, h('h2', null, 'Properties'),
-        h('p', { class: 'muted small' }, 'Counts only. Tenant names and payments stay private to the owner.'),
-        table([
+                table([
           { label: 'Property', cell: (p) => h('span', null, p.name, p.archived ? h('span', null, ' ', h('span', { class: 'badge' }, 'Archived')) : null) },
           { label: 'Place', cell: (p) => [p.city, p.province].filter(Boolean).join(', ') || '—' },
           { label: 'Kind', cell: (p) => p.kind || '—' },
@@ -473,10 +473,179 @@
           { label: 'Started', cell: (x) => date(x.created_at) },
           { label: 'Last update', cell: (x) => dateTime(x.updated_at) },
         ], d.subscriptions)),
+      records,
       h('div', { class: 'card' }, h('h2', null, 'Admin changes'), logTable(d.log, false)));
+    renderRecords(records, o.id);
   }
 
   function alertError(e) { window.alert(e.message); }
+
+  // ---------- Everything in the owner's account ----------
+  const RECORD_TABS = [
+    ['units', 'Rooms & units'], ['tenants', 'Tenants'], ['payments', 'Payments'], ['funds', 'Deposits & advances'],
+    ['charges', 'Charges (3 months)'], ['files', 'Files & photos'], ['payment_options', 'Payment options'],
+    ['meters', 'Meter readings'], ['reminders', 'Reminders'], ['moves', 'Room moves'],
+  ];
+  const BUCKET = { proof: 'payment-proofs', file: 'tenant-files', meter: 'meter-photos', qr: 'payment-qr' };
+  const METHOD = { cash: 'Cash', gcash: 'GCash', maya: 'Maya', bank: 'Bank', other: 'Other' };
+
+  async function showStored(bucket, path, name) {
+    try {
+      const { data, error } = await sb.storage.from(bucket).createSignedUrl(path, 300);
+      if (error) throw new Error(error.message);
+      const url = data.signedUrl;
+      const isImage = /\.(jpe?g|png|webp|gif|heic)$/i.test(path) || bucket !== 'tenant-files';
+      const dlg = h('dialog', { class: 'photo' },
+        h('h2', null, name || 'File'),
+        isImage ? h('img', { src: url, alt: name || '', style: 'max-width:100%;max-height:70vh;display:block;margin:0 auto;border-radius:10px' })
+          : h('p', null, 'This file can\'t be shown here.'),
+        h('div', { class: 'actions' },
+          h('a', { href: url, target: '_blank', rel: 'noopener noreferrer', class: 'small' }, 'Open in a new tab'),
+          h('button', { type: 'button', onclick: () => dlg.close() }, 'Close')));
+      dlg.addEventListener('close', () => dlg.remove());
+      document.body.append(dlg);
+      dlg.showModal();
+    } catch (e) { alertError(e); }
+  }
+  const viewBtn = (bucket, path, name) => (path ? h('button', { class: 'ghost small-btn', onclick: (e) => { e.stopPropagation(); showStored(bucket, path, name); } }, 'View') : '—');
+
+  function tenantDialog(t, data, names) {
+    const fields = [
+      ['Name', t.name], ['Mobile', t.mobile], ['Messenger', t.messenger_link], ['Room', names.unit(t.unit_id)],
+      ['Moved in', date(t.move_in)], ['Moved out', t.move_out ? date(t.move_out) : 'still here'],
+      ['Lease', (t.lease_start ? date(t.lease_start) : '—') + ' to ' + (t.lease_end ? date(t.lease_end) : '—')],
+      ['Rent', t.rent_basis && t.rent_basis !== 'monthly' ? peso(t.rate) + ' ' + t.rent_basis : peso(t.rate != null ? t.rate : names.rate(t.unit_id)) + ' a month'],
+      ['Due day', t.due_day], ['Deposit', peso(t.deposit)],
+      ['This month', t.status ? peso(t.status.charged) + ' billed, ' + peso(t.status.paid) + ' paid, balance ' + peso(t.status.balance) + ' (' + t.status.status + ')' : '—'],
+      ['Emergency contact', [t.emergency_name, t.emergency_relationship, t.emergency_phone].filter(Boolean).join(', ') || '—'],
+      ['Business', t.is_business ? 'Yes' + (t.contact_person ? ', contact ' + t.contact_person : '') + (t.tin ? ', TIN ' + t.tin : '') : 'No'],
+      ['Yearly increase', t.escalation_pct ? t.escalation_pct + '%' : '—'], ['Notes', t.notes || '—'], ['Added', dateTime(t.created_at)],
+    ];
+    const pays = data.payments.filter((p) => p.tenant_id === t.id);
+    const files = data.files.filter((f) => f.tenant_id === t.id);
+    const dlg = h('dialog', { style: 'max-width:760px' },
+      h('h2', null, t.name),
+      h('dl', { class: 'kv' }, fields.map(([k, v]) => [h('dt', null, k), h('dd', null, v == null || v === '' ? '—' : v)])),
+      h('h3', { style: 'margin-top:16px' }, 'Payments (' + pays.length + ')'),
+      table([
+        { label: 'Paid', cell: (p) => dateTime(p.paid_at) }, { label: 'Month', cell: (p) => p.period || '—' },
+        { label: 'Amount', num: true, cell: (p) => peso(p.amount) }, { label: 'Method', cell: (p) => METHOD[p.method] || p.method },
+        { label: 'Ref no.', cell: (p) => p.reference_no || '—' }, { label: 'Receipt', cell: (p) => p.receipt_no || '—' },
+        { label: 'Proof', cell: (p) => viewBtn(BUCKET.proof, p.proof_photo, 'Payment proof ' + (p.receipt_no || '')) },
+      ], pays),
+      files.length ? [h('h3', { style: 'margin-top:16px' }, 'Files'), table([
+        { label: 'File', cell: (f) => f.name }, { label: 'Added', cell: (f) => date(f.created_at) },
+        { label: '', cell: (f) => viewBtn(BUCKET.file, f.path, f.name) }], files)] : null,
+      h('div', { class: 'actions' }, h('button', { type: 'button', onclick: () => dlg.close() }, 'Close')));
+    dlg.addEventListener('close', () => dlg.remove());
+    document.body.append(dlg);
+    dlg.showModal();
+  }
+
+  async function renderRecords(box, ownerId) {
+    put(box, h('h2', null, 'Records'), h('p', { class: 'muted' }, 'Loading…'));
+    let data;
+    try { data = await rpc('admin_owner_data', { p_id: ownerId }); } catch (e) { put(box, h('h2', null, 'Records'), h('div', { class: 'err' }, e.message)); return; }
+    const prop = Object.fromEntries(data.properties.map((p) => [p.id, p.name]));
+    const roomById = Object.fromEntries(data.rooms.map((r) => [r.id, r]));
+    const unitById = Object.fromEntries(data.units.map((u) => [u.id, u]));
+    const tenantByUnit = {};
+    data.tenants.forEach((t) => { if (!t.move_out || t.move_out > todayManila()) tenantByUnit[t.unit_id] = t; });
+    const names = {
+      rate: (id) => (unitById[id] ? unitById[id].monthly_rate : null),
+      unit: (id) => {
+        const u = unitById[id];
+        if (!u) return '—';
+        const room = (u.room_id && roomById[u.room_id] && (roomById[u.room_id].name || roomById[u.room_id].label)) || u.room_label;
+        return [prop[u.property_id], room, u.bed_label].filter(Boolean).join(' · ');
+      },
+    };
+    const tenantName = (r) => r.tenant_name || '—';
+    const cols = {
+      units: [
+        { label: 'Property', cell: (u) => prop[u.property_id] || '—' },
+        { label: 'Room', cell: (u) => (u.room_id && roomById[u.room_id] && (roomById[u.room_id].name || roomById[u.room_id].label)) || u.room_label || '—' },
+        { label: 'Bed / unit', cell: (u) => u.bed_label || '—' },
+        { label: 'Rent', num: true, cell: (u) => peso(u.monthly_rate) },
+        { label: 'Tenant now', cell: (u) => (tenantByUnit[u.id] ? tenantByUnit[u.id].name : u.archived_at ? 'archived' : 'vacant') },
+        { label: 'Added', cell: (u) => date(u.created_at) },
+      ],
+      tenants: [
+        { label: 'Name', cell: (t) => h('b', null, t.name) },
+        { label: 'Room', cell: (t) => names.unit(t.unit_id) },
+        { label: 'Mobile', cell: (t) => t.mobile || '—' },
+        { label: 'Rent', num: true, cell: (t) => peso(t.rate != null ? t.rate : unitById[t.unit_id] && unitById[t.unit_id].monthly_rate) },
+        { label: 'This month', cell: (t) => (t.status ? h('span', { class: 'badge ' + (t.status.status === 'paid' ? 'paid' : t.status.status === 'overdue' ? 'bad' : 'warn') }, t.status.status) : '—') },
+        { label: 'Balance', num: true, cell: (t) => (t.status ? peso(t.status.balance) : '—') },
+        { label: 'Moved in', cell: (t) => date(t.move_in) },
+        { label: 'Moved out', cell: (t) => (t.move_out ? date(t.move_out) : '—') },
+      ],
+      payments: [
+        { label: 'Paid', cell: (p) => dateTime(p.paid_at) }, { label: 'Tenant', cell: tenantName },
+        { label: 'Month', cell: (p) => p.period || '—' }, { label: 'Amount', num: true, cell: (p) => peso(p.amount) },
+        { label: 'Method', cell: (p) => METHOD[p.method] || p.method }, { label: 'Ref no.', cell: (p) => p.reference_no || '—' },
+        { label: 'Receipt', cell: (p) => p.receipt_no || '—' },
+        { label: 'Proof', cell: (p) => viewBtn(BUCKET.proof, p.proof_photo, 'Payment proof ' + (p.receipt_no || '')) },
+      ],
+      funds: [
+        { label: 'When', cell: (f) => dateTime(f.created_at) }, { label: 'Tenant', cell: tenantName },
+        { label: 'Kind', cell: (f) => [f.fund, f.kind].filter(Boolean).join(' · ') }, { label: 'Amount', num: true, cell: (f) => peso(f.amount) },
+        { label: 'Method', cell: (f) => METHOD[f.method] || f.method || '—' }, { label: 'Receipt', cell: (f) => f.receipt_no || '—' },
+        { label: 'Note', cell: (f) => f.note || '—' },
+      ],
+      charges: [
+        { label: 'Month', cell: (c) => c.period }, { label: 'Tenant', cell: tenantName },
+        { label: 'Charge', cell: (c) => c.label || c.type }, { label: 'Amount', num: true, cell: (c) => peso(c.amount) },
+        { label: 'Due', cell: (c) => date(c.due_on) }, { label: 'Details', cell: (c) => c.details || '—' },
+      ],
+      files: [
+        { label: 'File', cell: (f) => f.name }, { label: 'Tenant', cell: tenantName },
+        { label: 'Type', cell: (f) => f.mime_type || '—' }, { label: 'Added', cell: (f) => date(f.created_at) },
+        { label: '', cell: (f) => viewBtn(BUCKET.file, f.path, f.name) },
+      ],
+      payment_options: [
+        { label: 'Kind', cell: (o) => o.kind }, { label: 'Provider', cell: (o) => o.provider || '—' },
+        { label: 'Account name', cell: (o) => o.account_name || '—' }, { label: 'Number', cell: (o) => o.account_number || '—' },
+        { label: 'QR', cell: (o) => viewBtn(BUCKET.qr, o.qr_path, 'QR code') },
+      ],
+      meters: [
+        { label: 'Month', cell: (m) => m.period }, { label: 'Meter', cell: (m) => m.meter_name },
+        { label: 'Property', cell: (m) => prop[m.property_id] || '—' }, { label: 'Previous', num: true, cell: (m) => num(m.previous) },
+        { label: 'Reading', num: true, cell: (m) => num(m.reading) }, { label: 'Read on', cell: (m) => date(m.read_on) },
+        { label: 'Photo', cell: (m) => viewBtn(BUCKET.meter, m.photo_path, 'Meter ' + m.meter_name + ' ' + m.period) },
+      ],
+      reminders: [
+        { label: 'Sent', cell: (r) => dateTime(r.sent_at) }, { label: 'Tenant', cell: tenantName },
+        { label: 'Channel', cell: (r) => r.channel }, { label: 'Status', cell: (r) => r.status || '—' },
+        { label: 'Message', cell: (r) => r.message || '—' },
+      ],
+      moves: [
+        { label: 'Moved on', cell: (m) => date(m.moved_on) }, { label: 'Tenant', cell: tenantName },
+        { label: 'From', cell: (m) => names.unit(m.from_unit) }, { label: 'To', cell: (m) => names.unit(m.to_unit) },
+        { label: 'New rent', num: true, cell: (m) => peso(m.to_rent) },
+      ],
+    };
+    const rowsOf = { meters: data.meter_readings };
+    let tab = 'units';
+    const search = h('input', { type: 'search', placeholder: 'Filter these rows', style: 'min-width:220px' });
+    const tabs = h('div', { class: 'tabs' });
+    const body = h('div');
+    const draw = () => {
+      put(tabs, RECORD_TABS.map(([k, label]) => h('button', {
+        type: 'button', class: k === tab ? '' : 'ghost',
+        onclick: () => { tab = k; draw(); },
+      }, label + ' (' + (rowsOf[k] || data[k]).length + ')')));
+      const q = search.value.trim().toLowerCase();
+      const all = rowsOf[tab] || data[tab];
+      const rows = q ? all.filter((r) => JSON.stringify(r).toLowerCase().includes(q) || (tab === 'units' && tenantByUnit[r.id] && tenantByUnit[r.id].name.toLowerCase().includes(q))) : all;
+      put(body, table(cols[tab], rows, tab === 'tenants' ? (t) => tenantDialog(t, data, names) : null),
+        tab === 'tenants' ? h('p', { class: 'muted small' }, 'Click a tenant to see every detail, their payments and files.') : null);
+    };
+    search.addEventListener('input', draw);
+    put(box, h('div', { class: 'head', style: 'margin-bottom:10px' }, h('h2', { style: 'margin:0' }, 'Records'), search),
+      h('p', { class: 'muted small' }, 'Everything in this owner\'s account. Opening it is noted in the activity log.'), tabs, body);
+    draw();
+  }
 
   function dialog(title, content, submitLabel, onSubmit) {
     const err = h('div', { class: 'err' });
@@ -586,7 +755,7 @@
   }
 
   // ---------- Activity log ----------
-  const ACTIONS = { set_plan: 'Changed plan', give_trial: 'Gave free trial', add_admin: 'Added admin', remove_admin: 'Removed admin' };
+  const ACTIONS = { set_plan: 'Changed plan', give_trial: 'Gave free trial', add_admin: 'Added admin', remove_admin: 'Removed admin', view_owner_data: 'Opened records' };
   function change(r) {
     const b = r.before || {}, a = r.after || {};
     if (r.action === 'set_plan' || r.action === 'give_trial') {
@@ -637,6 +806,7 @@
       const email = h('input', { type: 'email', placeholder: 'their Rentify sign-in email', required: true, style: 'min-width:260px' });
       const reason = h('input', { type: 'text', placeholder: 'reason', required: true, minlength: 3 });
       const msg = h('div');
+      const alertsCard = h('div', { class: 'card' });
       put(main, h('div', { class: 'head' }, h('h1', null, 'Settings')),
         h('div', { class: 'card' }, h('h2', null, 'Admins'),
           table([
@@ -663,13 +833,38 @@
               } catch (ex) { put(msg, h('div', { class: 'err' }, ex.message)); }
             },
           }, email, reason, h('button', { type: 'submit' }, 'Add admin')), msg,
-          h('p', { class: 'muted small' }, 'Admins see every owner\'s account, plan and counts, and can change plans. They must have signed in to the Rentify app once.')),
+          h('p', { class: 'muted small' }, 'Admins see everything in every owner\'s account (tenants, payments, photos and files) and can change plans. They must have signed in to the Rentify app once.')),
         h('div', { class: 'card' }, h('h2', null, 'Plans'),
           h('p', null, d.plan_model === 'rent'
             ? 'Plans are priced by the owner\'s monthly rent.'
             : 'Plans are counted by rooms. The rent-based plans (migration 4100) aren\'t switched on yet; this page will follow automatically when they are.'),
-          h('p', { class: 'muted small' }, 'Plan names in the database: ' + d.plan_names.map(planLabel).join(', '))));
+          h('p', { class: 'muted small' }, 'Plan names in the database: ' + d.plan_names.map(planLabel).join(', '))),
+        alertsCard);
+      loadAlerts(alertsCard);
     } catch (e) { failed(main, e); }
+  }
+
+  const EVENT = { new_owner: 'New owner', upgrade: 'Plan upgrade' };
+  async function loadAlerts(box) {
+    put(box, h('h2', null, 'Email alerts'), h('p', { class: 'muted' }, 'Loading…'));
+    try {
+      const a = await rpc('admin_alert_status');
+      const state = !a.configured ? h('span', { class: 'badge warn' }, 'Not set up yet')
+        : !a.pg_net ? h('span', { class: 'badge warn' }, 'pg_net is off')
+        : a.unsent ? h('span', { class: 'badge warn' }, a.unsent + ' waiting') : h('span', { class: 'badge paid' }, 'Working');
+      put(box, h('h2', null, 'Email alerts'),
+        h('p', null, 'Every admin gets an email when a new owner signs up or an owner upgrades their plan. ', state),
+        a.last_error ? h('div', { class: 'err' }, 'Last error: ' + a.last_error) : null,
+        table([
+          { label: 'When', cell: (e) => dateTime(e.created_at) },
+          { label: 'Alert', cell: (e) => EVENT[e.kind] || e.kind },
+          { label: 'Owner', cell: (e) => (e.landlord_id ? h('a', { href: '#/owner/' + e.landlord_id }, e.details.name || e.details.email || 'owner') : '—') },
+          { label: 'Detail', cell: (e) => (e.kind === 'upgrade' ? (e.details.from_label || e.details.from) + ' → ' + (e.details.to_label || e.details.to) : e.details.email || '') },
+          { label: 'Emailed', cell: (e) => (e.sent_at ? dateTime(e.sent_at) : e.attempts ? 'failed ' + e.attempts + '×' : 'waiting') },
+        ], a.recent));
+    } catch (e) {
+      put(box, h('h2', null, 'Email alerts'), h('p', { class: 'muted' }, 'Run the database update 20261215004300_admin_full_view_alerts.sql to turn on alerts.'));
+    }
   }
 
   // ---------- Router ----------
